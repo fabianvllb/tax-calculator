@@ -514,6 +514,45 @@ def main():
 
     sales, income = process(transactions)
     print_report(sales, income, tax_year=report_year)
+    return build_result(sales, income, report_year)
+
+
+def build_result(
+    sales: list[TaxableSale],
+    income: list[IncomeEvent],
+    tax_year: int,
+) -> dict:
+    """Return a platform-agnostic result dict for use by the aggregator."""
+    year_sales = [s for s in sales if s.date.year == tax_year]
+    year_income = [e for e in income if e.date.year == tax_year]
+    return {
+        "platform": "Coinbase",
+        "tax_year": tax_year,
+        "capital_gain": round(sum(s.gain_loss for s in year_sales), 2),
+        "capital_gain_short_term": round(
+            sum(s.gain_loss for s in year_sales if s.holding_days <= 365), 2
+        ),
+        "capital_gain_long_term": round(
+            sum(s.gain_loss for s in year_sales if s.holding_days > 365), 2
+        ),
+        "total_proceeds": round(sum(s.proceeds for s in year_sales), 2),
+        "total_cost_basis": round(sum(s.cost_basis for s in year_sales), 2),
+        "staking_income": round(sum(e.fmv_eur for e in year_income), 6),
+        "num_sales": len(year_sales),
+    }
+
+
+def run(csv_paths: list[str] | None = None, report_year: int = DEFAULT_REPORT_YEAR) -> dict:
+    """
+    Library entry point for use by tax_report.py.
+    Loads, processes, and returns results without printing.
+    Pass csv_paths=None to use the module defaults.
+    """
+    paths = csv_paths if csv_paths is not None else DEFAULT_CSVS
+    raw = load_multiple(paths)
+    transactions = parse_transactions(raw)
+    sales, income = process(transactions)
+    return build_result(sales, income, report_year)
 
 
 if __name__ == "__main__":
