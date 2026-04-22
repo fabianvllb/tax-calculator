@@ -1,0 +1,100 @@
+# Node.js & npm/yarn/pnpm
+**/node_modules/
+.pnpm-store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+.envrc.private
+
+# Python virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# AWS Lambda artifacts
+*.zip
+
+# AWS SAM
+.aws-sam/
+
+# React build outputs
+build/
+dist/
+
+# IDE and editor files
+.idea/
+*.iml
+*.swp
+
+*.code-workspace
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Temporary files and build artifacts
+tmp/
+artifacts/
+.workspace-profile
+.gamma
+.byebug_history
+
+# Terraform
+.terraform/
+
+# GitHub Actions (temporary workaround, see note)
+.github/workflows/index.yml
+
+# Project-specific caches and outputs
+github-matrix.json
+resources.json
+semgrep.output.json
+
+# Notes and scratchpads
+notes.md
+
+# Core files, except YAML configs
+core.*
+!core.*.yml
+
+# Miscellaneous
+*.log
+
+# Ignore test coverage output
+coverage/
+.coverage
+coverage-final.json
+
+# Ignore local test/report outputs
+junit.xml
+test-results/
+results/
+
+# HubSpot config file
+hubspot.config.yml
+
+# Next.js
+.next/
+
+# npm cache
+.npm-cache/
+
+node_modules
+.env.local
+
+.DS_Store
+
+data/
