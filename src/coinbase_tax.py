@@ -21,11 +21,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 DEFAULT_CSVS = [
-    "data/2025/coinbase_transactions_2021.csv",
-    "data/2025/coinbase_transactions_2022.csv",
-    "data/2025/coinbase_transactions_2023.csv",
-    "data/2025/coinbase_transactions_2024.csv",
-    "data/2025/coinbase_transactions_2025.csv",
+    "data/coinbase_transactions_2021.csv",
+    "data/coinbase_transactions_2022.csv",
+    "data/coinbase_transactions_2023.csv",
+    "data/coinbase_transactions_2024.csv",
+    "data/coinbase_transactions_2025.csv",
 ]
 DEFAULT_REPORT_YEAR = 2025
 

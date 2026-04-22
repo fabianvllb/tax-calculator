@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 DEFAULT_CSV = (
-    "data/2025/etoro-account-statement-1-1-2025-12-31-2025.xlsx - Closed Positions.csv"
+    "data/etoro-account-statement-1-1-2025-12-31-2025.xlsx - Closed Positions.csv"
 )
 DEFAULT_REPORT_YEAR = 2025
 
